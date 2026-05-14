@@ -7,19 +7,23 @@ signing costs. See [`docs/roadmap.md`](docs/roadmap.md) for what's on
 deck and [`docs/release-checklist.md`](docs/release-checklist.md) for
 what each release has to clear.
 
-## Unreleased (main)
+## 0.0.12-alpha.1 — 2026-05-14
 
-- **Past-image gallery.** New Gallery tab (◫) in the left panel shows every
+- **Past-image gallery.** New Gallery tab in the left panel shows every
   image shared across all past conversations as a thumbnail grid. Click any
   thumbnail for a full-size lightbox (Escape or click backdrop to close).
-  Thumbnails lazy-load and the grid shows up to 50 recent images. Empty state
-  when no images have been shared yet.
+  Thumbnails lazy-load and the grid shows up to 50 recent images.
 
 - **Auto-update support.** The app can now check for, download, and install
   updates from GitHub Releases. Find it in the Connection panel under the
   new "Updates" section. On macOS it downloads a DMG, on Windows an MSI,
-  and on Linux an AppImage. Updates are cryptographically signed. The
-  updater is built on `tauri-plugin-updater` 2.x.
+  and on Linux an AppImage. Updates are cryptographically signed.
+
+- **Windows WebView2 fetch fix (tauri.localhost).** The bridge fetch URL now
+  uses `http://tauri.localhost` instead of `http://127.0.0.1`, matching the
+  WebView page origin. On Chromium 148+ (WebView2 Runtime), the hostname
+  mismatch could cause `fetch()` to hang even after CORS preflight passed.
+  CSP updated to include `tauri.localhost:*` for both HTTP and WebSocket.
 
 ## 0.0.11-alpha.5 — 2026-05-14
 
