@@ -7,6 +7,16 @@ signing costs. See [`docs/roadmap.md`](docs/roadmap.md) for what's on
 deck and [`docs/release-checklist.md`](docs/release-checklist.md) for
 what each release has to clear.
 
+## 0.0.12-alpha.2 — 2026-05-14
+
+- **Windows path fix.** The Rust `nellbrain_home()` function was resolving
+  to `%APPDATA%` (Roaming) while Python's `platformdirs` resolves to
+  `%LOCALAPPDATA%\hanamorix\companion-emergence`. This caused the Tauri app
+  to read bridge.json from the wrong directory on Windows — the file was
+  written by Python under LocalAppData but Rust looked under Roaming.
+  Root-caused by a Windows user who added devtools to surface the error.
+  macOS and Linux are unaffected (both crates agree on the path there).
+
 ## 0.0.12-alpha.1 — 2026-05-14
 
 - **Past-image gallery.** New Gallery tab in the left panel shows every
