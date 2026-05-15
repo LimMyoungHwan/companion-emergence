@@ -7,6 +7,14 @@ signing costs. See [`docs/roadmap.md`](docs/roadmap.md) for what's on
 deck and [`docs/release-checklist.md`](docs/release-checklist.md) for
 what each release has to clear.
 
+## 0.0.12-alpha.4 — 2026-05-15
+
+- **UTF-8 encoding fix for Windows.** Added `encoding="utf-8", errors="replace"`
+  to all four `subprocess.run` calls in the Claude CLI provider. Windows defaults
+  to cp1252 for `text=True` subprocess output, but Claude CLI emits UTF-8. Without
+  this, accented characters in chat replies render as mojibake. Non-Windows
+  platforms are unaffected (default encoding is already UTF-8).
+
 ## 0.0.12-alpha.3 — 2026-05-15
 
 - **Revert tauri.localhost bridge URL.** The alpha.1 tauri.localhost change
