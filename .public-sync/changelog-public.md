@@ -7,6 +7,16 @@ signing costs. See [`docs/roadmap.md`](docs/roadmap.md) for what's on
 deck and [`docs/release-checklist.md`](docs/release-checklist.md) for
 what each release has to clear.
 
+## 0.0.12-alpha.3 — 2026-05-15
+
+- **Revert tauri.localhost bridge URL.** The alpha.1 tauri.localhost change
+  was a red herring. The real wizard hang was the Windows path mismatch
+  (fixed in alpha.2). With the path fix in place, 127.0.0.1 works correctly.
+  tauri.localhost introduced a new problem: Tauri's internal proxy intercepts
+  CORS preflight requests carrying an Authorization header and strips the
+  server's Access-Control-Allow-Headers, breaking all authenticated fetches
+  on Windows.
+
 ## 0.0.12-alpha.2 — 2026-05-14
 
 - **Windows path fix.** The Rust `nellbrain_home()` function was resolving
